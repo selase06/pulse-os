@@ -2,11 +2,43 @@
 
 > Your AI-powered personal portfolio command center — runs on your own hardware, completely private.
 
-![Dashboard](https://img.shields.io/badge/Status-Live-00d4aa?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Live-00d4aa?style=flat-square)
 ![AI](https://img.shields.io/badge/AI-Mistral%207B-7c3aed?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 Pulse OS is a single-file PWA that turns your home server into a personal investment command center. Live stock prices, AI coaching from a local Mistral model, family chat, 401k tracking, and portfolio history — all running on your own hardware with no subscriptions and no data sharing.
+
+---
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/screenshot-dashboard.png)
+*Total portfolio value, 401k summary, buying power, AI coach recommendations, dividends, and goals — all on one screen.*
+
+### Positions
+![Positions](screenshots/screenshot-positions.png)
+*Every position with cost basis, P/L, dividend yield, and AI signal. Supports Fidelity, Schwab, Robinhood, and more.*
+
+### Signals
+![Signals](screenshots/screenshot-signals.png)
+*AI-scored signals (0-100) ranked by return, concentration, and momentum. Tap any row to ask the AI Coach.*
+
+### Charts
+![Charts](screenshots/screenshot-charts.png)
+*60-day candlestick chart with moving averages for every position. Switch between Allocation, Returns, Performance, and Sectors views.*
+
+### AI Coach
+![AI Coach](screenshots/screenshot-ai-coach.png)
+*Mistral 7B streaming responses with full portfolio context. Knows your exact positions, cost basis, and cash available.*
+
+### Investing Playlists
+![Playlists](screenshots/screenshot-playlists.png)
+*Curated stock collections — Energy+Dividends, Index Core, Magnificent 7, AI Boom, Healthcare Defense. Shows which ones you already own.*
+
+### 401k Tracker
+![401k](screenshots/screenshot-401k.png)
+*Weekly contribution tracker, vesting schedule, fund allocation, Save Smart auto-increase alerts, and total retirement picture.*
 
 ---
 
@@ -62,7 +94,7 @@ docker run -d --name pulse --restart always -p 8090:80 \
   nginx:alpine
 ```
 
-Copy `pulse-demo.html` to your data path as `index.html`, then open `http://YOUR_SERVER_IP:8090`.
+Copy `index.html` to your data path, then open `http://YOUR_SERVER_IP:8090`.
 
 ---
 
@@ -74,63 +106,37 @@ When you open the app for the first time you'll see the **onboarding screen**:
 2. **Add positions manually** — enter ticker, shares, cost basis
 3. **Explore with demo data** — try the app before connecting your real portfolio
 
-The demo data uses fictional positions (AAPL, MSFT, VOO, etc.) so you can explore every feature safely.
-
 ---
 
 ## Importing your portfolio
 
-### Fidelity
-Accounts & Trade → Positions → Download CSV
-
-### Schwab
-Accounts → Positions → Export
-
-### Robinhood
-Account → Statements & History → Account Statements → Export
-
-### TD Ameritrade
-My Account → Balances & Positions → Export
-
-### TSP (Federal employees)
-My Account → Current Investments → Export  
-Or use **Settings → Import TSP Account** to enter fund balances manually.
-
-### Any other broker
-Use **Settings → Add Position Manually** — enter ticker, shares, price, and cost basis for each position.
-
----
-
-## Settings
-
-| Setting | Description |
+| Broker | Where to export |
 |---|---|
-| **Home (Local)** | Use when on your home network |
-| **Remote (Tailscale)** | Enter your Tailscale IP to access from anywhere |
-| **Ollama Host** | Default: `http://YOUR_IP:11434` |
-| **Model** | Switch between mistral:7b, gemma3:4b, llama3.2:3b |
-| **Import TSP** | Add federal TSP fund balances manually |
+| **Fidelity** | Accounts & Trade → Positions → Download CSV |
+| **Schwab** | Accounts → Positions → Export |
+| **Robinhood** | Account → Statements → Export |
+| **TD Ameritrade** | My Account → Balances & Positions → Export |
+| **TSP** | My Account → Current Investments → Export |
+| **Any other broker** | Settings → Add Position Manually |
 
 ---
 
 ## Remote access
 
-Pulse OS works with [Tailscale](https://tailscale.com) (free) for secure remote access:
+Works with [Tailscale](https://tailscale.com) (free) for secure access from anywhere:
 
 1. Install Tailscale on your server and phone
 2. Open Pulse OS → Settings → enter your Tailscale IP in **Tailscale Host**
-3. Tap **🌐 Remote** when away from home — everything switches instantly
+3. Tap **🌐 Remote** when away from home
 
 ---
 
 ## Family Chat
 
-The chat server (`pulse-chat-server.js`) runs alongside the app:
-
-- Type `@ai` followed by any question — Mistral responds with portfolio context
-- Type `propose: BUY QQQM $120` — creates a trade proposal with voting
-- Type `$AMZN` — shows current price and P&L inline
-- Morning brief posts automatically at 9:30 AM ET on weekdays
+- `@ai` — Mistral responds with your portfolio context
+- `propose: BUY QQQM $120` — creates a trade proposal with voting
+- `$AMZN` — shows current price and P/L inline
+- Morning brief posts at 9:30 AM ET weekdays
 - Price alerts post to chat when triggered
 
 ---
@@ -138,21 +144,22 @@ The chat server (`pulse-chat-server.js`) runs alongside the app:
 ## Project structure
 
 ```
-pulse-demo.html          ← The entire app (single file)
-pulse-chat-server.js     ← WebSocket + price proxy server (Node.js)
-Dockerfile               ← For building the chat server container
-package.json             ← Node.js dependencies
-README.md                ← This file
+index.html              ← The entire app (single file)
+server.js               ← WebSocket + price proxy (Node.js)
+Dockerfile              ← Builds the chat server container
+package.json            ← Node.js dependencies
+README.md               ← This file
+screenshots/            ← App screenshots
 ```
 
 ---
 
 ## Important notes
 
-- **Not financial advice** — Pulse OS is a personal tracking tool. Nothing it displays or Mistral says should be treated as investment advice.
-- **Your data stays on your hardware** — no telemetry, no cloud sync, no external APIs except Yahoo Finance for price quotes.
-- **AI responses use local models** — Mistral runs on your server. No data is sent to OpenAI, Anthropic, or any third party.
-- **Accuracy** — always verify portfolio values against your actual brokerage. Import fresh CSV data regularly.
+- **Not financial advice** — Pulse OS is a personal tracking tool.
+- **Your data stays on your hardware** — no telemetry, no cloud sync.
+- **AI runs locally** — Mistral runs on your server. No data sent to any third party.
+- **Verify accuracy** — always cross-check against your actual brokerage.
 
 ---
 
@@ -162,4 +169,4 @@ MIT — free to use, modify, and share.
 
 ---
 
-Built with ❤️ on a Dell OptiPlex 5050 running ZimaOS.
+Built with ❤️ on a Dell OptiPlex 5050 SFF running ZimaOS.
